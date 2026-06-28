@@ -85,9 +85,11 @@ class Xy1ActivatedAbilityPickerIntegrationTest {
                 new DefaultTurnManager(
                         new DefaultStatusEffectManager(() -> true),
                         new DefaultKnockoutResolver(),
-                        victoryChecker),
+                        victoryChecker,
+                        events),
                 victoryChecker,
                 events,
+                new DefaultKnockoutResolver(),
                 mock(SuddenDeathBoardResetter.class),
                 NOOP_SHUFFLER,
                 NO_PASSIVES);
