@@ -33,6 +33,42 @@
       </button>
     }
 
+    @if (hasAbilities() && matchActive()) {
+      <div class="active-card-modal__abilities" data-testid="active-card-abilities">
+        <gba-box variant="box">
+          <ul class="active-card-modal__ability-list">
+            @for (ability of activatedAbilities(); track ability.name) {
+              <li class="active-card-modal__ability" data-testid="active-card-ability">
+                @if (isPlayerOwned()) {
+                  <gba-button
+                    class="active-card-modal__ability-btn"
+                    data-testid="active-card-ability-btn"
+                    variant="standard"
+                    [class.active-card-modal__ability-btn--disabled]="!canUseAbility(ability)"
+                    [attr.aria-disabled]="!canUseAbility(ability)"
+                    (pressed)="onUseAbility(ability)"
+                  >
+                    {{ ability.name }}
+                  </gba-button>
+                } @else {
+                  <span class="active-card-modal__ability-readonly" data-testid="active-card-ability-readonly">
+                    {{ ability.name }}
+                  </span>
+                }
+                <p class="active-card-modal__ability-text">{{ ability.text }}</p>
+              </li>
+            }
+            @for (ability of passiveAbilities(); track ability.name) {
+              <li class="active-card-modal__ability active-card-modal__ability--passive" data-testid="active-card-passive-ability">
+                <span class="active-card-modal__ability-name">{{ ability.name }}</span>
+                <p class="active-card-modal__ability-text">{{ ability.text }}</p>
+              </li>
+            }
+          </ul>
+        </gba-box>
+      </div>
+    }
+
     @if (hasAttacks() && matchActive()) {
       <div class="active-card-modal__actions" data-testid="active-card-attacks">
         <gba-box variant="box">

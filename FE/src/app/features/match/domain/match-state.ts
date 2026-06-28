@@ -50,6 +50,13 @@ export interface MatchAttack {
   readonly effectText: string | null;
 }
 
+/** Habilidad de un Pokémon — espejo del `AbilityDto` (#503/#507). */
+export interface MatchAbility {
+  readonly name: string;
+  readonly text: string;
+  readonly abilityType: 'ACTIVATED' | 'PASSIVE';
+}
+
 export interface MatchCard {
   readonly id: string;
   readonly name: string;
@@ -65,6 +72,8 @@ export interface MatchCard {
   /** URL del arte en español (TCGDex); absent si la carta no tiene cardNumber. */
   readonly imageUrlEs?: string | null;
   readonly attacks: MatchAttack[];
+  /** Habilidades del Pokémon (#507); vacío para no-Pokémon y Pokémon sin habilidades. */
+  readonly abilities: readonly MatchAbility[];
 }
 
 /**
@@ -109,6 +118,8 @@ export interface MatchCardInPlay {
   readonly enteredPlayThisTurn: boolean;
   /** Modifiers turn-spanning activos (#470). Vacío cuando no hay ninguno. */
   readonly activeModifiers: readonly MatchActiveModifier[];
+  /** Nombres de habilidades activadas este turno (#507). Vacío hasta que se use alguna. */
+  readonly abilitiesUsedThisTurn: readonly string[];
 }
 
 /** Progreso de premios — espejo del `PrizesDto`. */

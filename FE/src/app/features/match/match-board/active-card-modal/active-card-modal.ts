@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 
 import { AttackCommand } from '../../application/commands/attack.command';
+import { UseAbilityCommand } from '../../application/commands/use-ability.command';
 import { PlayerActionService } from '../../application/player-action.service';
 import { matchAttackCost } from '../../utils/attack-cost-matcher';
 import { type ElementType, normalizeElementType } from '../../../../shared/models/card.model';
@@ -18,7 +19,7 @@ import { GbaButton } from '../../../../shared/ui-gba/gba-button/gba-button';
 import { GbaEnergyIcon } from '../../../../shared/ui-gba/gba-energy-icon/gba-energy-icon';
 import { GbaModal } from '../../../../shared/ui-gba/gba-modal/gba-modal';
 import { GbaToastService } from '../../../../shared/ui-gba/gba-toast/gba-toast.service';
-import type { AttackView, PokemonSlotView } from '../board.models';
+import type { AbilityView, AttackView, PokemonSlotView } from '../board.models';
 
 interface CostIcon {
   readonly type: ElementType;
@@ -55,6 +56,7 @@ export class ActiveCardModal {
   readonly slot = input<PokemonSlotView | null>(null);
   readonly isPlayerOwned = input(false);
   readonly isMyTurn = input(false);
+  readonly isMainPhase = input(false);
   readonly matchActive = input(false);
   readonly retreatedThisTurn = input(false);
   readonly bench = input<(PokemonSlotView | null)[]>([]);
@@ -92,6 +94,19 @@ export class ActiveCardModal {
     () => this.slot()?.card.attacks ?? [],
   );
   protected readonly hasAttacks = computed(() => this.attacks().length > 0);
+
+  protected readonly activatedAbilities = computed<readonly AbilityView[]>(
+    () => (this.slot()?.card.abilities ?? []).filter((a) => a.abilityType === 'ACTIVATED'),
+  );
+
+  protected readonly passiveAbilities = computed<readonly AbilityView[]>(
+    () => (this.slot()?.card.abilities ?? []).filter((a) => a.abilityType === 'PASSIVE'),
+  );
+
+  protected readonly hasAbilities = computed(
+    () => (this.slot()?.card.abilities ?? []).length > 0,
+  );
+
   protected readonly hasBench = computed(() => this.bench().some((s) => s !== null));
 
   protected readonly attachedTypes = computed<readonly string[]>(() =>
@@ -141,6 +156,27 @@ export class ActiveCardModal {
       missing: i >= available,
     }));
   });
+
+  protected canUseAbility(ability: AbilityView): boolean {
+    if (!this.matchActive() || !this.isPlayerOwned() || !this.isMyTurn() || !this.isMainPhase()) {
+      return false;
+    }
+    if (this.slot()?.hasAbilityDisabled) return false;
+    if ((this.slot()?.abilitiesUsedThisTurn ?? []).includes(ability.name)) return false;
+    if (this.actions.pending()) return false;
+    return true;
+  }
+
+  protected disabledAbilityReason(ability: AbilityView): string | null {
+    if (!this.isMyTurn()) return 'No es tu turno';
+    if (!this.isMainPhase()) return 'Solo podés usar habilidades en la fase principal';
+    if (this.slot()?.hasAbilityDisabled) return 'Las habilidades de este Pokémon están desactivadas';
+    if ((this.slot()?.abilitiesUsedThisTurn ?? []).includes(ability.name)) {
+      return 'Ya usaste esta habilidad este turno';
+    }
+    if (this.actions.pending()) return 'Esperá a que se resuelva la acción anterior';
+    return null;
+  }
 
   protected canPlay(row: AttackRow): boolean {
     return (
@@ -197,6 +233,17 @@ export class ActiveCardModal {
     } else {
       this.imageFailed.set(true);
     }
+  }
+
+  protected onUseAbility(ability: AbilityView): void {
+    if (!this.isPlayerOwned()) return;
+    const reason = this.disabledAbilityReason(ability);
+    if (reason) {
+      this.toasts.show(reason, 'warning');
+      return;
+    }
+    this.actions.dispatch(new UseAbilityCommand({ slot: 'ACTIVE', benchIndex: 0 }, ability.name));
+    this.closed.emit();
   }
 
   protected onAttack(row: AttackRow): void {

@@ -22,6 +22,13 @@ export type MatchStatus = MatchStatusName;
  */
 export type MatchOutcome = 'WIN' | 'LOSE' | 'TIE';
 
+/** Habilidad lista para render (#507). */
+export interface AbilityView {
+  readonly name: string;
+  readonly text: string;
+  readonly abilityType: 'ACTIVATED' | 'PASSIVE';
+}
+
 /** Ataque listo para render: copia estable del wire de match. */
 export interface AttackView {
   readonly name: string;
@@ -50,6 +57,8 @@ export interface CardView {
   /** Arte en español (TCGDex); absent si no disponible. */
   readonly imageUrlEs?: string | null;
   readonly attacks: AttackView[];
+  /** Habilidades del Pokémon; ausente en cartas sin habilidades (#507). */
+  readonly abilities?: readonly AbilityView[];
 }
 
 /**
@@ -70,6 +79,10 @@ export interface PokemonSlotView {
   /** Condiciones especiales activas (`ENVENENADO`, `DORMIDO`, …). */
   readonly conditions: string[];
   readonly enteredPlayThisTurn: boolean;
+  /** Nombres de habilidades activadas este turno (#507). */
+  readonly abilitiesUsedThisTurn?: readonly string[];
+  /** `true` cuando un modifier DISABLE_ABILITY está activo sobre este Pokémon (#507). */
+  readonly hasAbilityDisabled?: boolean;
 }
 
 /** Entrada del registro lista para el panel `<match-action-log>` (Entregable 3). */

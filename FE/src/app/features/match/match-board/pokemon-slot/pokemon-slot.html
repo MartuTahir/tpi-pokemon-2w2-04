@@ -49,6 +49,15 @@
       >
     }
 
+    @if ((pokemon.abilitiesUsedThisTurn?.length ?? 0) > 0) {
+      <span
+        class="pokemon-slot__ability-used"
+        data-testid="pokemon-slot-ability-used"
+        aria-label="Habilidad usada este turno"
+        aria-hidden="true"
+      >★</span>
+    }
+
     @if (pokemon.attachedEnergies.length > 0) {
       <div
         class="pokemon-slot__energies"

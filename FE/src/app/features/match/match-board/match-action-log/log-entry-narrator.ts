@@ -64,6 +64,8 @@ const GENERIC_LABELS: Record<MatchEventType, string> = {
   DECK_SEARCH_RESOLVED: 'Búsqueda en el mazo',
   SURRENDER: 'Un jugador se rindió',
   SUDDEN_DEATH_ROUND_START: 'Ronda de muerte súbita',
+  ABILITY_USED: 'Habilidad usada',
+  ABILITY_TRIGGERED: 'Habilidad pasiva activada',
 };
 
 type Payload = Record<string, unknown>;
@@ -195,7 +197,32 @@ function segmentsFor(
       return surrenderSegments(p, ctx);
     case 'SUDDEN_DEATH_ROUND_START':
       return [text('Muerte súbita — ronda '), numberSeg(String(p['roundNumber'] ?? '?'))];
+    case 'ABILITY_USED':
+      return abilityUsedSegments(p, ctx);
+    case 'ABILITY_TRIGGERED':
+      return abilityTriggeredSegments(p);
   }
+}
+
+function abilityUsedSegments(p: Payload, ctx: NarratorContext): LogTextSegment[] {
+  const player = playerOf(p);
+  if (player === null) return [text(GENERIC_LABELS.ABILITY_USED)];
+  const abilityName = stringOf(p, 'abilityName');
+  const cardName = stringOf(p, 'sourceCardName');
+  const yours = isYou(player, ctx);
+  const actor = actorSeg(player, ctx);
+  const verb = yours ? ' usaste ' : ' usó ';
+  const ability = abilityName ? pokemonSeg(abilityName) : text('una habilidad');
+  const card = cardName ? [text(' de '), pokemonSeg(cardName)] : [];
+  return [actor, text(verb), ability, ...card];
+}
+
+function abilityTriggeredSegments(p: Payload): LogTextSegment[] {
+  const abilityName = stringOf(p, 'abilityName');
+  const cardName = stringOf(p, 'ownerCardName');
+  const ability = abilityName ? pokemonSeg(abilityName) : text('una habilidad pasiva');
+  const card = cardName ? [text(' de '), pokemonSeg(cardName)] : [];
+  return [text('La habilidad '), ability, ...card, text(' se activó')];
 }
 
 function benchDamagedSegments(p: Payload, ctx: NarratorContext): LogTextSegment[] {

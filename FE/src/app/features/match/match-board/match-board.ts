@@ -1156,6 +1156,9 @@ export class MatchBoard {
   protected readonly youSlot = toSignal(this.facade.youSlot$, { initialValue: 1 as 1 | 2 });
   private readonly currentTurnData = toSignal(this.facade.currentTurn$, { initialValue: null });
 
+  /** `true` durante la fase MAIN del turno propio — habilita el botón de habilidad activada. */
+  protected readonly isMainPhase = computed(() => this.currentTurnData()?.phase === 'MAIN');
+
   protected readonly playerPrizesTaken = toSignal(this.facade.myPrizesTaken$, { initialValue: 0 });
   protected readonly opponentPrizesTaken = toSignal(this.facade.opponentPrizesTaken$, { initialValue: 0 });
   protected readonly opponentHandCount = toSignal(this.facade.opponentHandCount$, { initialValue: 0 });

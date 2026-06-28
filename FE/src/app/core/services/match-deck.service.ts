@@ -45,5 +45,6 @@ function toCardView(dto: CardDto): CardView {
     imageUrl: dto.imageUrl ?? '',
     imageUrlEs: dto.imageUrlEs ?? null,
     attacks: (dto.attacks ?? []).map(toAttackView),
+    abilities: [],
   };
 }

@@ -43,6 +43,7 @@ describe('match domain — shape tests', () => {
                 effectText: 'The Defending Pokemon is now Poisoned.',
               },
             ],
+            abilities: [],
           },
           damageCounters: 30,
           attachedEnergies: [],
@@ -52,6 +53,7 @@ describe('match domain — shape tests', () => {
           activeModifiers: [
             { type: 'PREVENT_DAMAGE', owner: 'ONE', turnsRemaining: 1 },
           ],
+          abilitiesUsedThisTurn: [],
         },
         bench: [],
         hand: [],
@@ -176,6 +178,8 @@ describe('match domain — shape tests', () => {
       'RECOIL_APPLIED',
       'DAMAGE_COUNTERS_MOVED',
       'SURRENDER',
+      'ABILITY_USED',
+      'ABILITY_TRIGGERED',
     ];
     expect(types.every(isMatchEventType)).toBeTrue();
     expect(isMatchEventType('UNKNOWN')).toBeFalse();

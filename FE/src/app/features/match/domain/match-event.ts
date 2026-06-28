@@ -48,6 +48,8 @@ export const MATCH_EVENT_TYPES = [
   'DECK_SEARCH_RESOLVED',
   'SURRENDER',
   'SUDDEN_DEATH_ROUND_START',
+  'ABILITY_USED',
+  'ABILITY_TRIGGERED',
 ] as const;
 
 export type MatchEventType = (typeof MATCH_EVENT_TYPES)[number];
@@ -264,6 +266,21 @@ export interface EffectDamageEvent extends BaseMatchEvent<'EFFECT_DAMAGE'> {
   readonly damageSourceName: string | null;
 }
 
+/** Un jugador activó una habilidad ACTIVATED (#507). */
+export interface AbilityUsedEvent extends BaseMatchEvent<'ABILITY_USED'> {
+  readonly player: PlayerSlot;
+  readonly abilityName: string;
+  readonly sourceCardName: string;
+}
+
+/** Una habilidad PASSIVE se disparó automáticamente (#507). */
+export interface AbilityTriggeredEvent extends BaseMatchEvent<'ABILITY_TRIGGERED'> {
+  readonly player: PlayerSlot;
+  readonly abilityName: string;
+  readonly ownerCardName: string;
+  readonly effectDescription: string;
+}
+
 /** Unión discriminada de todos los eventos posibles. */
 export type MatchEvent =
   | TurnStartedEvent
@@ -295,7 +312,9 @@ export type MatchEvent =
   | ForcedSwitchResolvedEvent
   | DeckSearchResolvedEvent
   | MatchFinishedEvent
-  | SuddenDeathRoundStartEvent;
+  | SuddenDeathRoundStartEvent
+  | AbilityUsedEvent
+  | AbilityTriggeredEvent;
 
 /** Type guard runtime — útil para descartar eventos con `type` desconocido. */
 export function isMatchEventType(value: unknown): value is MatchEventType {

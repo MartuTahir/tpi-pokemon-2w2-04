@@ -39,6 +39,7 @@ import type {
   MatchWinner,
 } from '../domain/match-state';
 import type {
+  AbilityView,
   AttackView,
   ActionLogEntry,
   CardView,
@@ -526,6 +527,7 @@ export function toCardView(card: MatchCard): CardView {
     imageUrl: card.imageUrl || cardImageUrl(card.id),
     imageUrlEs: card.imageUrlEs,
     attacks: card.attacks?.map(toAttackView) ?? [],
+    abilities: card.abilities?.map(toAbilityView) ?? [],
   };
 }
 
@@ -553,6 +555,14 @@ const BENCH_TARGET_ATTACK_NAMES = new Set([
   'Wild Barking',  // Stoutland (xy1-110)
   'Break Through', // Xerneas-EX (xy1-97/146)
 ]);
+
+function toAbilityView(ability: MatchCard['abilities'][number]): AbilityView {
+  return {
+    name: ability.name,
+    text: ability.text,
+    abilityType: ability.abilityType,
+  };
+}
 
 function toAttackView(attack: MatchCard['attacks'][number]): AttackView {
   return {
@@ -591,6 +601,8 @@ function toSlotViewNonNull(inPlay: MatchCardInPlay): PokemonSlotView {
     attachedTool: inPlay.attachedTool ? toCardView(inPlay.attachedTool) : null,
     conditions: inPlay.conditions,
     enteredPlayThisTurn: inPlay.enteredPlayThisTurn,
+    abilitiesUsedThisTurn: inPlay.abilitiesUsedThisTurn ?? [],
+    hasAbilityDisabled: inPlay.activeModifiers.some((m) => m.type === 'DISABLE_ABILITY'),
   };
 }
 

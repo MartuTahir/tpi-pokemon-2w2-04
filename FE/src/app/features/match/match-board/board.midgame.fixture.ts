@@ -37,6 +37,7 @@ function card(
     evolvesFrom: null,
     imageUrl: `https://images.pokemontcg.io/xy1/${id}_hires.png`,
     attacks: [],
+    abilities: [],
   };
 }
 
@@ -54,6 +55,7 @@ function inPlay(
     conditions: [],
     enteredPlayThisTurn: false,
     activeModifiers,
+    abilitiesUsedThisTurn: [],
   };
 }
 
