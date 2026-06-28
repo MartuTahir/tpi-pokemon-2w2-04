@@ -27,6 +27,10 @@ export interface AbilityView {
   readonly name: string;
   readonly text: string;
   readonly abilityType: 'ACTIVATED' | 'PASSIVE';
+  /** `true` cuando la habilidad exige elegir un Pokémon objetivo antes de ejecutarse (e.g. Water Shuriken). */
+  readonly requiresTargetPicker: boolean;
+  /** `true` cuando la habilidad exige descartar una carta de la mano como costo (e.g. Water Shuriken). */
+  readonly requiresHandDiscardPicker: boolean;
 }
 
 /** Ataque listo para render: copia estable del wire de match. */

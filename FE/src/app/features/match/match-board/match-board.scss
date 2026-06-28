@@ -1,11 +1,11 @@
-// MB-01 — root grid 2×2 + board grid 3×3 mirror (C3').
-// Implementa el esqueleto del north-star (docs/design-system.md §Pantalla
-// de combate) con clamp + breakpoints desde el día 1. Sin HEX literales.
+﻿// MB-01 â€” root grid 2Ã—2 + board grid 3Ã—3 mirror (C3').
+// Implementa el esqueleto del north-star (docs/design-system.md Â§Pantalla
+// de combate) con clamp + breakpoints desde el dÃ­a 1. Sin HEX literales.
 
 .match-board {
   // Pantalla de combate ocupa exacto el viewport. Lo que rodea al board
   // (entre el grid y la mano abajo) queda en rojo acento, evocando los
-  // marcos de las pantallas clásicas de Pokémon.
+  // marcos de las pantallas clÃ¡sicas de PokÃ©mon.
   position: fixed;
   inset: 0;
   display: grid;
@@ -14,7 +14,7 @@
   column-gap: var(--space-6);
   row-gap: var(--space-2);
   padding: var(--space-2) var(--space-6) var(--space-2);
-  // Marco del mismo tono oscuro que la base del campo interior, así el
+  // Marco del mismo tono oscuro que la base del campo interior, asÃ­ el
   // board se siente "incrustado" en una pantalla CRT del mismo material.
   background: var(--board-field-bottom);
   box-sizing: border-box;
@@ -29,12 +29,12 @@
   grid-template-rows: 1fr clamp(28px, 4vh, 48px) 1fr;
   column-gap: clamp(20px, 3vw, 32px);
   row-gap: var(--space-3);
-  // Margen interno del tablero — los elementos respiran sin pegarse al
-  // borde del board. Coherente con la sensación de "mesa con marco" GBA.
+  // Margen interno del tablero â€” los elementos respiran sin pegarse al
+  // borde del board. Coherente con la sensaciÃ³n de "mesa con marco" GBA.
   padding: clamp(var(--space-4), 2vw, var(--space-6));
-  // Campo de batalla con estética retro: degradado vertical plano (no
-  // radial) + patrón de puntos tipo dithering CRT encima. Evoca las
-  // pantallas de juego clásicas en lugar de un campo "moderno".
+  // Campo de batalla con estÃ©tica retro: degradado vertical plano (no
+  // radial) + patrÃ³n de puntos tipo dithering CRT encima. Evoca las
+  // pantallas de juego clÃ¡sicas en lugar de un campo "moderno".
   background:
     radial-gradient(
       circle at 1px 1px,
@@ -53,16 +53,16 @@
   box-shadow:
     0 4px 0 var(--box-shadow-hard),
     inset 0 0 0 2px var(--box-inner-border);
-  overflow: hidden; // recorta la pokébola y el estadio al radius
+  overflow: hidden; // recorta la pokÃ©bola y el estadio al radius
   min-height: 0;
 }
 
 // La fila 2 del board sigue siendo el eje horizontal del espejo
-// (anclaje del estadio y ecuador de la pokébola) pero NO se dibuja
-// como línea visible — el campo + la pokébola ya marcan el centro.
+// (anclaje del estadio y ecuador de la pokÃ©bola) pero NO se dibuja
+// como lÃ­nea visible â€” el campo + la pokÃ©bola ya marcan el centro.
 
-// Pokébola watermark — CSS puro, ecuador exacto sobre el eje central.
-// `z-index: 0` la deja detrás del grid (las celdas suben con z-index 1).
+// PokÃ©bola watermark â€” CSS puro, ecuador exacto sobre el eje central.
+// `z-index: 0` la deja detrÃ¡s del grid (las celdas suben con z-index 1).
 .match-board__pokeball {
   position: absolute;
   inset: 0;
@@ -91,7 +91,7 @@
 }
 
 // Overlay sin overflow que aloja el estadio. Mismo grid-area que el board
-// para que top/left del estadio sean relativos al área del tablero.
+// para que top/left del estadio sean relativos al Ã¡rea del tablero.
 .match-board__stadium-overlay {
   grid-area: 1 / 1;
   position: relative;
@@ -99,7 +99,7 @@
   z-index: 10;
 }
 
-// Estadio compartido — columna izquierda, seam vertical.
+// Estadio compartido â€” columna izquierda, seam vertical.
 .match-board__stadium-slot {
   pointer-events: auto;
   position: absolute;
@@ -116,8 +116,8 @@
 }
 
 // ---------------------------------------------------------------------------
-// Side panel — patrón de FD-21 matchmaking: las tabs viven AFUERA del
-// <gba-box> del panel, y la pestaña activa se funde con el borde superior
+// Side panel â€” patrÃ³n de FD-21 matchmaking: las tabs viven AFUERA del
+// <gba-box> del panel, y la pestaÃ±a activa se funde con el borde superior
 // del box (margin-top negativo). El surface GBA lo aporta el propio gba-box.
 // ---------------------------------------------------------------------------
 
@@ -132,7 +132,7 @@
   display: block;
   position: relative;
   z-index: 1;
-  // Esconde la línea inferior del estante para que no asome por las
+  // Esconde la lÃ­nea inferior del estante para que no asome por las
   // esquinas redondeadas del gba-box debajo (igual que en matchmaking).
   --gba-tabs-estante: transparent;
 }
@@ -141,7 +141,7 @@
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  margin-top: -2px; // funde con la línea de las tabs
+  margin-top: -2px; // funde con la lÃ­nea de las tabs
   min-height: 0;
   overflow: hidden;
 }
@@ -196,8 +196,8 @@
 }
 
 // ---------------------------------------------------------------------------
-// Mano del jugador — wrapper en grid-area 2/1. El render de las cartas, el
-// fan y el drag&drop viven en <app-player-hand> (MB-03). Acá solo dejamos el
+// Mano del jugador â€” wrapper en grid-area 2/1. El render de las cartas, el
+// fan y el drag&drop viven en <app-player-hand> (MB-03). AcÃ¡ solo dejamos el
 // posicionamiento del wrapper (overflow visible para que el fan no se recorte).
 // ---------------------------------------------------------------------------
 
@@ -249,8 +249,8 @@
 .match-board__sound-btn--muted {
   opacity: 0.6;
 
-  // Línea diagonal de tachado — usa el mismo color del símbolo (box-bg-top)
-  // para que sea coherente con la paleta del botón.
+  // LÃ­nea diagonal de tachado â€” usa el mismo color del sÃ­mbolo (box-bg-top)
+  // para que sea coherente con la paleta del botÃ³n.
   &::after {
     content: '';
     position: absolute;
@@ -277,19 +277,19 @@
 
 .match-board__cell {
   position: relative;
-  z-index: 1; // arriba de la pokébola, debajo del estadio
+  z-index: 1; // arriba de la pokÃ©bola, debajo del estadio
   min-width: 0;
   min-height: 0;
 }
 
 .match-board__cell--seam {
-  // Fila 2 del board — eje central del espejo. Vacía visualmente
-  // (la pokébola y el estadio son los que marcan el centro).
+  // Fila 2 del board â€” eje central del espejo. VacÃ­a visualmente
+  // (la pokÃ©bola y el estadio son los que marcan el centro).
 }
 
 // ---------------------------------------------------------------------------
-// Reglas de alineación dentro de cada celda (north-star §Esqueleto del
-// tablero). Espejo 180°: rival empuja contenido al borde exterior superior;
+// Reglas de alineaciÃ³n dentro de cada celda (north-star Â§Esqueleto del
+// tablero). Espejo 180Â°: rival empuja contenido al borde exterior superior;
 // jugador, al inferior. Activo de cada lado pegado al eje central.
 // ---------------------------------------------------------------------------
 
@@ -351,8 +351,8 @@
 
 
 // ---------------------------------------------------------------------------
-// Slots — tamaños proporcionales, todos con aspect-ratio de carta vertical.
-// Carga responsive vía clamp: nunca px fijos. La cota inferior (mobile) y
+// Slots â€” tamaÃ±os proporcionales, todos con aspect-ratio de carta vertical.
+// Carga responsive vÃ­a clamp: nunca px fijos. La cota inferior (mobile) y
 // la superior (desktop wide) cierran el rango.
 // ---------------------------------------------------------------------------
 
@@ -415,9 +415,9 @@
   }
 }
 
-// Slot que recibe activamente la carta arrastrada: highlight más intenso que
-// los slots válidos normales. CDK agrega `cdk-drop-list-receiving` solo al
-// slot sobre el que está el puntero, no a todos los válidos.
+// Slot que recibe activamente la carta arrastrada: highlight mÃ¡s intenso que
+// los slots vÃ¡lidos normales. CDK agrega `cdk-drop-list-receiving` solo al
+// slot sobre el que estÃ¡ el puntero, no a todos los vÃ¡lidos.
 .match-board__target-slot--valid.cdk-drop-list-receiving {
   z-index: 6;
   transform: scale(1.06);
@@ -444,15 +444,15 @@
     animation: none;
   }
 
-  // #502 — sin shake; queda sólo el flash rojo del `::before` como cue mínimo.
+  // #502 â€” sin shake; queda sÃ³lo el flash rojo del `::before` como cue mÃ­nimo.
   .match-board__slot--hit {
     animation: none;
   }
 }
 
 .match-board__slot--pile {
-  // Tamaño calculado para que dos pilas (mazo + descarte) quepan
-  // side-by-side en el flanco horizontal con gap. ~10% más grande que
+  // TamaÃ±o calculado para que dos pilas (mazo + descarte) quepan
+  // side-by-side en el flanco horizontal con gap. ~10% mÃ¡s grande que
   // el ajuste original tras el primer checkpoint visual.
   position: relative;
   width: clamp(68px, 9.1vw, 107px);
@@ -488,23 +488,23 @@
   height: 100%;
 }
 
-// MB-09 (#310) — zona de premios: 3 columnas × 2 filas. El aspect-ratio lo
-// aplica internamente `<app-prizes-zone>` por slot, así que acá solo
-// reservamos el ancho equivalente a una pila × 1.6 y el alto crece libre.
+// MB-09 (#310) â€” zona de premios: 3 columnas Ã— 2 filas. El aspect-ratio lo
+// aplica internamente `<app-prizes-zone>` por slot, asÃ­ que acÃ¡ solo
+// reservamos el ancho equivalente a una pila Ã— 1.6 y el alto crece libre.
 .match-board__slot--prizes {
   width: clamp(105px, 14.3vw, 176px);
   flex: 0 0 auto;
 }
 
 .match-board__slot--active {
-  // min(vw, vh) → el slot escala por la dimensión más corta del viewport,
-  // así no desborda la celda central cuando el browser está poco alto.
+  // min(vw, vh) â†’ el slot escala por la dimensiÃ³n mÃ¡s corta del viewport,
+  // asÃ­ no desborda la celda central cuando el browser estÃ¡ poco alto.
   width: clamp(81px, min(13.2vw, 15.4vh), 132px);
   aspect-ratio: 5 / 7;
 }
 
-// #502 — feedback de impacto: shake corto + flash rojo cuando el activo recibe
-// daño (familia daño/recoil de #458). Usa `::before` para no pisar el `::after`
+// #502 â€” feedback de impacto: shake corto + flash rojo cuando el activo recibe
+// daÃ±o (familia daÃ±o/recoil de #458). Usa `::before` para no pisar el `::after`
 // del highlight de target. Cero HEX: el flash se construye con --color-danger.
 .match-board__slot--hit {
   animation: match-board-hit-shake 300ms ease-in-out;
@@ -534,7 +534,7 @@
 
 // Zona activa del jugador: sobreescribe las CSS vars de gba-slot-empty para
 // que su propio borde se vea dorado (es el que el usuario realmente ve).
-// El borde exterior complementa cuando hay una carta pokémon adentro.
+// El borde exterior complementa cuando hay una carta pokÃ©mon adentro.
 .match-board__active-wrap--player .match-board__slot--active {
   --gba-slot-empty-border-color: var(--accent-gold);
   --gba-slot-empty-shadow:
@@ -569,21 +569,21 @@
 }
 
 // ---------------------------------------------------------------------------
-// Wrapper de la carta activa — sirve de ancla para el slot de herramienta
+// Wrapper de la carta activa â€” sirve de ancla para el slot de herramienta
 // y la placa PS (ambos `position: absolute`, no alteran la grilla).
-// Las variantes player/opponent invierten la posición (espejo 180°).
+// Las variantes player/opponent invierten la posiciÃ³n (espejo 180Â°).
 // ---------------------------------------------------------------------------
 
 .match-board__active-wrap {
   position: relative;
   display: inline-block;
-  // El wrapper toma el tamaño del slot activo (su único hijo en flujo).
+  // El wrapper toma el tamaÃ±o del slot activo (su Ãºnico hijo en flujo).
 }
 
 .match-board__slot--tool {
   position: absolute;
-  // Misma lógica min(vw,vh) que el activo — proporcional y sin overflow.
-  // Custom property para reusar el valor en los calcs de posición.
+  // Misma lÃ³gica min(vw,vh) que el activo â€” proporcional y sin overflow.
+  // Custom property para reusar el valor en los calcs de posiciÃ³n.
   --tool-w: clamp(48px, min(8.8vw, 10.5vh), 81px);
   width: var(--tool-w);
   aspect-ratio: 5 / 7;
@@ -648,25 +648,25 @@
 }
 
 .match-board__slot--bench {
-  // min(vw, vh) → escala por la dimensión más corta; evita que 5 slots
+  // min(vw, vh) â†’ escala por la dimensiÃ³n mÃ¡s corta; evita que 5 slots
   // + activo superen la altura de la celda central en pantallas cortas.
   width: clamp(48px, min(8.25vw, 9.9vh), 86px);
   aspect-ratio: 5 / 7;
 }
 
-// Toggle del side panel — oculto en desktop (el panel está siempre visible).
-// En tablet/mobile se muestra como pestaña fija para desplegar Registro/Chat.
+// Toggle del side panel â€” oculto en desktop (el panel estÃ¡ siempre visible).
+// En tablet/mobile se muestra como pestaÃ±a fija para desplegar Registro/Chat.
 .match-board__side-toggle {
   display: none;
 }
 
 // ---------------------------------------------------------------------------
-// Responsive — north-star §Reglas responsive del tablero.
+// Responsive â€” north-star Â§Reglas responsive del tablero.
 // ---------------------------------------------------------------------------
 
-// Tablet (640–1023px): el side panel se oculta del root grid. Pasa a una
+// Tablet (640â€“1023px): el side panel se oculta del root grid. Pasa a una
 // ventana flotante que se abre desde una flecha lateral fija en el borde
-// derecho de la pantalla. El board grid 3×3 se conserva con clamp shrinking.
+// derecho de la pantalla. El board grid 3Ã—3 se conserva con clamp shrinking.
 @media (max-width: 1023.98px) {
   .match-board {
     grid-template-columns: 1fr;
@@ -674,7 +674,7 @@
 
   // Ventana flotante: aparece a la izquierda de la flecha lateral.
   // Oculta con opacidad + leve deslizamiento; pointer-events none para no
-  // bloquear el board cuando está cerrada.
+  // bloquear el board cuando estÃ¡ cerrada.
   .match-board__side {
     position: fixed;
     right: 34px; // ancho del toggle (32px) + borde (2px)
@@ -699,7 +699,7 @@
     transform: translateX(0);
   }
 
-  // Backdrop: oscurece el tablero cuando el panel está abierto para que el
+  // Backdrop: oscurece el tablero cuando el panel estÃ¡ abierto para que el
   // usuario se concentre en el registro/chat. z-index debajo del panel (1100).
   .match-board:has(.match-board__side--open)::before {
     content: '';
@@ -711,7 +711,7 @@
   }
 
   // Flecha lateral fija: borde derecho de la pantalla, centrada verticalmente.
-  // Solo el ícono ◀/▶ — sin texto. Target táctil: 32px × 64px mínimo.
+  // Solo el Ã­cono â—€/â–¶ â€” sin texto. Target tÃ¡ctil: 32px Ã— 64px mÃ­nimo.
   .match-board__side-toggle {
     display: inline-flex;
     align-items: center;
@@ -733,16 +733,16 @@
     cursor: pointer;
   }
 
-  // El botón NO se mueve cuando el panel está abierto — siempre en right:0 top:50%.
+  // El botÃ³n NO se mueve cuando el panel estÃ¡ abierto â€” siempre en right:0 top:50%.
 }
 
 
 
-// Mobile (<640px): layout vertical apilado COMPRIMIDO sin scroll (decisión de
-// Bauti en #245). Todo el campo (rival arriba → eje → jugador abajo) + la mano
-// entran en el viewport de un vistazo, estilo pantalla de juego clásica. Los
-// slots se achican; la mano sube para ser visible y táctil (≥44px). La pokébola
-// se simplifica centrándose detrás del estadio (design-system §watermark mobile).
+// Mobile (<640px): layout vertical apilado COMPRIMIDO sin scroll (decisiÃ³n de
+// Bauti en #245). Todo el campo (rival arriba â†’ eje â†’ jugador abajo) + la mano
+// entran en el viewport de un vistazo, estilo pantalla de juego clÃ¡sica. Los
+// slots se achican; la mano sube para ser visible y tÃ¡ctil (â‰¥44px). La pokÃ©bola
+// se simplifica centrÃ¡ndose detrÃ¡s del estadio (design-system Â§watermark mobile).
 @media (max-width: 639.98px) {
   .match-board {
     padding: var(--space-2);
@@ -756,7 +756,7 @@
   }
 
   .match-board__board {
-    // Flancos más estrechos en mobile para ceder espacio a la columna central
+    // Flancos mÃ¡s estrechos en mobile para ceder espacio a la columna central
     // (la banca de 5 necesita ~176px con gap:space-1; ver .match-board__bench).
     grid-template-columns: clamp(52px, 14vw, 90px) 1fr clamp(52px, 14vw, 90px);
     grid-template-rows: 1fr clamp(12px, 2vh, 18px) 1fr;
@@ -765,7 +765,7 @@
     padding: var(--space-2);
   }
 
-  // Centro: space-between — banca al borde exterior, activo hacia el eje.
+  // Centro: space-between â€” banca al borde exterior, activo hacia el eje.
   // Mismo comportamiento que desktop pero en el alto comprimido de mobile.
   .match-board__cell--center-rival,
   .match-board__cell--center-player {
@@ -812,7 +812,7 @@
   }
 
   // Pilas: columna vertical para que quepan en el flanco angosto (~72px).
-  // En row serían 2×40px + gap ≈ 88px → overflow. En columna cada pila es
+  // En row serÃ­an 2Ã—40px + gap â‰ˆ 88px â†’ overflow. En columna cada pila es
   // independiente y entra de sobra.
   .match-board__cell--piles {
     flex-direction: column;
@@ -847,13 +847,13 @@
     width: clamp(37px, 9.9vw, 53px);
   }
 
-  // Pokébola simplificada: en mobile se centra detrás del estadio (eje), no
+  // PokÃ©bola simplificada: en mobile se centra detrÃ¡s del estadio (eje), no
   // ocupa todo el board.
   .match-board__pokeball::after {
     width: clamp(48px, 14vw, 72px);
   }
 
-  // HP bar: en mobile el lateral izquierdo/derecho no tiene espacio — se
+  // HP bar: en mobile el lateral izquierdo/derecho no tiene espacio â€” se
   // reubica debajo del activo del jugador y encima del activo del rival.
   .match-board__active-wrap--player .match-board__hp {
     right: auto;
@@ -875,10 +875,10 @@
     margin-bottom: var(--space-1);
   }
 
-  // Flecha: en mobile el viewport incluye la fila de la mano abajo, así que
+  // Flecha: en mobile el viewport incluye la fila de la mano abajo, asÃ­ que
   // top:50% queda por debajo del centro real del tablero. Calculamos el centro
   // del board directamente: padding-top + (altura-board / 2).
-  // altura-board = 100vh − 2×space-2 (padding root) − space-2 (gap) − mano
+  // altura-board = 100vh âˆ’ 2Ã—space-2 (padding root) âˆ’ space-2 (gap) âˆ’ mano
   .match-board__side-toggle {
     top: calc(
       var(--space-2) +
@@ -889,7 +889,7 @@
   // Ventana flotante: ocupa todo el ancho disponible entre el margen izquierdo
   // y el toggle (right:34px), y la altura entre el top y la fila de la mano.
   // El fondo/borde/sombra del contenedor se quitan: el gba-box de adentro
-  // aporta la superficie, igual que en desktop. Así los tabs quedan sin fondo.
+  // aporta la superficie, igual que en desktop. AsÃ­ los tabs quedan sin fondo.
   .match-board__side {
     left: var(--space-2);
     right: 34px;
@@ -900,5 +900,73 @@
     background: transparent;
     border: none;
     box-shadow: none;
+  }
+}
+
+// #507 — picker de habilidad (Water Shuriken).
+.ability-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+
+  &__prompt {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    text-align: center;
+    margin: 0;
+  }
+
+  &__empty {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    text-align: center;
+    margin: 0;
+  }
+
+  &__card-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+  }
+
+  &__card-btn {
+    background: none;
+    border: 2px solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    transition: border-color 0.15s;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--color-primary);
+      outline: none;
+    }
+  }
+
+  &__card-img {
+    width: 64px;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-xs);
+  }
+
+  &__card-name {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xs);
+    text-align: center;
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }

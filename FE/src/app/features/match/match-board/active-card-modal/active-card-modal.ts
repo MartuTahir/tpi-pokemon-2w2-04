@@ -65,6 +65,8 @@ export class ActiveCardModal {
   readonly retreatBenchSelectRequested = output<string[]>();
   /** Emitido cuando el ataque requiere elegir banca rival antes de ejecutarse. */
   readonly benchTargetAttackRequested = output<AttackView>();
+  /** Emitido cuando la habilidad requiere un picker de mano y/o target antes de ejecutarse (#507). */
+  readonly abilityPickerRequested = output<AbilityView>();
 
   private readonly imageFailed = signal(false);
 
@@ -240,6 +242,11 @@ export class ActiveCardModal {
     const reason = this.disabledAbilityReason(ability);
     if (reason) {
       this.toasts.show(reason, 'warning');
+      return;
+    }
+    if (ability.requiresTargetPicker || ability.requiresHandDiscardPicker) {
+      this.abilityPickerRequested.emit(ability);
+      this.closed.emit();
       return;
     }
     this.actions.dispatch(new UseAbilityCommand({ slot: 'ACTIVE', benchIndex: 0 }, ability.name));

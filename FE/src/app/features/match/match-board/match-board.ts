@@ -33,11 +33,13 @@ import { MatchStateService } from '../../../core/services/match-state.service';
 import { SoundService } from '../../../core/services/sound.service';
 import { GbaToast } from '../../../shared/ui-gba/gba-toast/gba-toast';
 import { GbaToastService } from '../../../shared/ui-gba/gba-toast/gba-toast.service';
+import { UseAbilityCommand } from '../application/commands/use-ability.command';
 import type { BoardPosition, TargetRef } from '../domain/player-action';
-import type { AttackView } from './board.models';
+import type { AbilityView, AttackView } from './board.models';
 import { GbaBox } from '../../../shared/ui-gba/gba-box/gba-box';
 import { GbaButton } from '../../../shared/ui-gba/gba-button/gba-button';
 import { GbaCardBack } from '../../../shared/ui-gba/gba-card-back/gba-card-back';
+import { GbaModal } from '../../../shared/ui-gba/gba-modal/gba-modal';
 import { GbaSlotEmpty } from '../../../shared/ui-gba/gba-slot-empty/gba-slot-empty';
 import { GbaStatusBadge } from '../../../shared/ui-gba/gba-status-badge/gba-status-badge';
 import { GbaTabs, type GbaTabItem } from '../../../shared/ui-gba/gba-tabs/gba-tabs';
@@ -122,6 +124,7 @@ import {
     GbaBox,
     GbaButton,
     GbaCardBack,
+    GbaModal,
     GbaSlotEmpty,
     GbaToast,
     GbaStatusBadge,
@@ -540,6 +543,40 @@ export class MatchBoard {
   /** #464 Cat. A — ataque con BenchTargetDamage en curso: guarda el ataque hasta que el jugador elija banca rival. */
   private readonly _pendingBenchTargetAttack = signal<AttackView | null>(null);
 
+  /** #507 — habilidad que requiere picker (Water Shuriken) pendiente de resolución. */
+  private readonly _pendingAbilityPick = signal<AbilityView | null>(null);
+  private readonly _abilityPickStep = signal<'hand' | 'target'>('hand');
+  private readonly _abilityPickHandCardId = signal<string | null>(null);
+  protected readonly abilityPickOpen = computed(() => this._pendingAbilityPick() !== null);
+  protected readonly abilityPickStep = this._abilityPickStep.asReadonly();
+  /** Cartas Water Energy del jugador disponibles para descartar. */
+  protected readonly abilityPickWaterCards = computed(() =>
+    this.myHand().filter((c) => c.kind === 'ENERGIA_BASICA' && c.elementType === 'WATER'),
+  );
+  /** Slots del oponente (activo + banca ocupada) como opciones de target. */
+  protected readonly abilityPickOpponentSlots = computed(() => {
+    const oppSlot: 1 | 2 = this.youSlot() === 1 ? 2 : 1;
+    const result: { name: string; imageUrl: string; ref: TargetRef }[] = [];
+    const active = this.opponentActive();
+    if (active) {
+      result.push({
+        name: active.card.name,
+        imageUrl: active.card.imageUrlEs ?? active.card.imageUrl,
+        ref: { ownerSlot: oppSlot, position: { slot: 'ACTIVE', benchIndex: 0 } },
+      });
+    }
+    this.opponentBench().forEach((s, i) => {
+      if (s) {
+        result.push({
+          name: s.card.name,
+          imageUrl: s.card.imageUrlEs ?? s.card.imageUrl,
+          ref: { ownerSlot: oppSlot, position: { slot: 'BENCH', benchIndex: i } },
+        });
+      }
+    });
+    return result;
+  });
+
   /** Energy IDs the player selected to pay the retreat cost. Cleared after dispatch or cancel. */
   private readonly _retreatEnergyIds = signal<string[]>([]);
 
@@ -701,6 +738,43 @@ export class MatchBoard {
 
   private cancelBenchTargetAttack(): void {
     this._pendingBenchTargetAttack.set(null);
+  }
+
+  protected onAbilityPickerRequested(ability: AbilityView): void {
+    this._pendingAbilityPick.set(ability);
+    this._abilityPickStep.set(ability.requiresHandDiscardPicker ? 'hand' : 'target');
+    this._abilityPickHandCardId.set(null);
+  }
+
+  protected onAbilityHandCardSelected(cardId: string): void {
+    this._abilityPickHandCardId.set(cardId);
+    const ability = this._pendingAbilityPick();
+    if (ability?.requiresTargetPicker) {
+      this._abilityPickStep.set('target');
+    } else {
+      this.dispatchAbilityWithPicker();
+    }
+  }
+
+  protected onAbilityTargetSelected(ref: TargetRef): void {
+    this.dispatchAbilityWithPicker(ref);
+  }
+
+  private dispatchAbilityWithPicker(targetRef?: TargetRef): void {
+    const ability = this._pendingAbilityPick();
+    if (!ability) return;
+    const handCardId = this._abilityPickHandCardId() ?? undefined;
+    const targets = targetRef ? [targetRef] : [];
+    this.actions.dispatch(
+      new UseAbilityCommand({ slot: 'ACTIVE', benchIndex: 0 }, ability.name, targets, handCardId),
+    );
+    this.cancelAbilityPick();
+  }
+
+  protected cancelAbilityPick(): void {
+    this._pendingAbilityPick.set(null);
+    this._abilityPickStep.set('hand');
+    this._abilityPickHandCardId.set(null);
   }
 
   protected readonly targetHighlightsActive = computed(

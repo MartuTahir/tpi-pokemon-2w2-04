@@ -556,11 +556,16 @@ const BENCH_TARGET_ATTACK_NAMES = new Set([
   'Break Through', // Xerneas-EX (xy1-97/146)
 ]);
 
+const ABILITIES_NEEDING_TARGET = new Set<string>(['Water Shuriken']);
+const ABILITIES_NEEDING_HAND_DISCARD = new Set<string>(['Water Shuriken']);
+
 function toAbilityView(ability: MatchCard['abilities'][number]): AbilityView {
   return {
     name: ability.name,
     text: ability.text,
     abilityType: ability.abilityType,
+    requiresTargetPicker: ABILITIES_NEEDING_TARGET.has(ability.name),
+    requiresHandDiscardPicker: ABILITIES_NEEDING_HAND_DISCARD.has(ability.name),
   };
 }
 

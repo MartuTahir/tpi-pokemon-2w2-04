@@ -111,6 +111,8 @@ export interface PlayTrainerAction extends BasePlayerAction<'PLAY_TRAINER'> {
 export interface UseAbilityAction extends BasePlayerAction<'USE_ABILITY'> {
   readonly source: BoardPosition;
   readonly abilityId: string;
+  readonly targets?: readonly TargetRef[];
+  readonly handDiscardCardId?: string;
 }
 
 export interface RetreatAction extends BasePlayerAction<'RETREAT'> {

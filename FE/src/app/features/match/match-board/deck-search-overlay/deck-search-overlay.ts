@@ -63,6 +63,7 @@ export class DeckSearchOverlay {
     if (dest === 'HAND') return 'Buscá una carta en tu mazo';
     if (dest === 'BENCH') return 'Colocá una carta en tu banca';
     if (dest === 'ATTACH_TO_ANY') return 'Adjuntá una energía';
+    if (dest === 'EVOLVE_FROM_DECK') return 'Elegí la evolución de tu mazo';
     return 'Elegí una carta de tu mazo';
   });
 

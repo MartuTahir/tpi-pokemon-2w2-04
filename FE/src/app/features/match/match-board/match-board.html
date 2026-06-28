@@ -495,6 +495,7 @@
     (closed)="closeActiveCardModal()"
     (retreatBenchSelectRequested)="onRetreatBenchSelectRequested($event)"
     (benchTargetAttackRequested)="onBenchTargetAttackRequested($event)"
+    (abilityPickerRequested)="onAbilityPickerRequested($event)"
   />
 
   <app-discard-preview
@@ -537,6 +538,65 @@
   <!-- #464 Cat. B: búsqueda de mazo; solo visible para el atacante cuando la
        fase es AWAIT_DECK_SEARCH y pendingDeckSearch no es null. -->
   <app-deck-search-overlay />
+
+  <!-- #507: picker de habilidad con selección de mano y/o target rival (Water Shuriken). -->
+  <gba-modal [open]="abilityPickOpen()" label="Usar habilidad" (closed)="cancelAbilityPick()">
+    <div class="ability-picker">
+      @if (abilityPickStep() === 'hand') {
+        <p class="ability-picker__prompt">Elegí una energía Water de tu mano para descartar</p>
+        @if (abilityPickWaterCards().length === 0) {
+          <p class="ability-picker__empty">No tenés energías Water en la mano.</p>
+          <gba-button variant="standard" (pressed)="cancelAbilityPick()">Cancelar</gba-button>
+        } @else {
+          <ul class="ability-picker__card-list">
+            @for (card of abilityPickWaterCards(); track card.id) {
+              <li>
+                <button
+                  class="ability-picker__card-btn"
+                  type="button"
+                  [attr.aria-label]="card.name"
+                  (click)="onAbilityHandCardSelected(card.id)"
+                >
+                  <img
+                    class="ability-picker__card-img"
+                    [src]="card.imageUrlEs ?? card.imageUrl"
+                    [alt]="card.name"
+                    loading="eager"
+                    draggable="false"
+                  />
+                  <span class="ability-picker__card-name">{{ card.name }}</span>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      } @else {
+        <p class="ability-picker__prompt">Elegí un Pokémon rival para recibir 30 daño</p>
+        <ul class="ability-picker__card-list">
+          @for (target of abilityPickOpponentSlots(); track target.ref.ownerSlot + target.ref.position.slot + target.ref.position.benchIndex) {
+            <li>
+              <button
+                class="ability-picker__card-btn"
+                type="button"
+                [attr.aria-label]="target.name"
+                (click)="onAbilityTargetSelected(target.ref)"
+              >
+                <img
+                  class="ability-picker__card-img"
+                  [src]="target.imageUrl"
+                  [alt]="target.name"
+                  loading="eager"
+                  draggable="false"
+                />
+                <span class="ability-picker__card-name">{{ target.name }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+        <gba-button variant="standard" (pressed)="cancelAbilityPick()">Cancelar</gba-button>
+      }
+    </div>
+  </gba-modal>
 
   <!-- #516: capa decorativa de animaciones de robo de cartas desde el mazo.
        Renderiza dorsos temporales position:fixed; no captura punteros ni
