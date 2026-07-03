@@ -57,7 +57,7 @@
     "@angular/cli": "^21.2.15",
     "@angular/compiler-cli": "^21.2.17",
     "@openapitools/openapi-generator-cli": "^2.38.0",
-    "@playwright/test": "^1.60.0",
+    "@playwright/test": "^1.61.1",
     "@types/jasmine": "~5.1.0",
     "@types/sockjs-client": "^1.5.4",
     "angular-eslint": "^20.7.0",
